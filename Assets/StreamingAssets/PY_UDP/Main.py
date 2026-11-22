@@ -1,66 +1,62 @@
 import asyncio
-import threading
-import time
 
-import ble_receiver
-import udp_bridge
+from BLE_client import BLE_client
+from BLE_mode import BLE_mode
+from UDP_mode import UDP_mode
+from relay import SingleLinkRelay
 
-# 启动BLE
-def start_BLE_Service():
-    asyncio.run(ble_receiver.BLE_Receiver_Start())    #启动BLE服务
-
-
-def start_UDP_Service():
-    asyncio.run(udp_bridge.UDP_start())          #启动UDP发送（-> Unity）
-
-
-# BLE接收中转至UDP回调
-def ble_to_udp(message):
-    udp_bridge.UDP_Date_send(message)
-
-# UDP回传BLE回调，启用BLE接收协程
-def udp_to_ble(model_bytes):
-    ok = ble_receiver.BLE_Sender_Start(model_bytes)
-    if not ok:
-        print("main|模型未能回传 ESP32（BLE 未连接）")
+# ============================================================
+# Main - 进程管理 + 模块编排
+#   1) 最先启动全局唯一的 BLE_client
+#   2) 启动四个独立模块（BLE 收发共用同一个 BLE_client）
+#   3) 在一个协程里并行驱动两个中转端
+#   4) 统一关闭
+# ============================================================
 
 
-# UDP指令回传BLE回调，指定通道写入
-def udp_to_ble_cmd(text):
-    ok = ble_receiver.BLE_Cmd_Start(text)
-    if not ok:
-        print("main|指令未能回传 ESP32（BLE 未连接）")
+async def main():
+    # ===== BLE 启动服务项：全局唯一连接 =====
+    ble_client = BLE_client()
 
+    # ===== 四个独立模块 =====
+    ble_rx = BLE_mode(ble_client)       # BLE 接收
+    ble_tx = BLE_mode(ble_client)       # BLE 发送
+    udp_rx = UDP_mode()                 # UDP 接收
+    udp_tx = UDP_mode()                 # UDP 发送
 
-# 状态变化通知
-def ble_status_to_udp(status):
-    udp_bridge.UDP_Log_send(f"BLE_STATUS:{status}")
+    # ===== Main 统一启动，BLE client 最先 =====
+    modules = [
+        asyncio.create_task(ble_client.Start_server(), name="BLE.Client"),
+        asyncio.create_task(ble_rx.Start_server_Receive(), name="BLE.Receive"),
+        asyncio.create_task(ble_tx.Start_server_Send(), name="BLE.Send"),
+        asyncio.create_task(udp_rx.Start_server_Receive(), name="UDP.Receive"),
+        asyncio.create_task(udp_tx.Start_server_Send(), name="UDP.Send"),
+    ]
 
-
-def main():
-    ble_receiver.BLE_register(ble_to_udp)                       # BLE -> UDP 接收转发注册
-    ble_receiver.BLE_register_callback(ble_status_to_udp)       # BLE 状态 -> UDP
-    udp_bridge.UDP_register_event(udp_to_ble)                   # UDP -> BLE 回传事件
-    udp_bridge.UDP_register_cmd_event(udp_to_ble_cmd)           # UDP -> BLE 指令事件
-
-    udp_bridge.UDP_init()                                       # 先建好UDP套接字，避免BLE首包早于UDP就绪被丢弃
-    udp_bridge.UDP_LOG_init()                                   # UDP_log sock
-
-    ble_thread = threading.Thread(target=start_BLE_Service, name="ble", daemon=True)    # 启用BLE接收自动中转   
-    udp_thread = threading.Thread(target=start_UDP_Service, name="udp", daemon=True)    # 启用UDP回传自动中转
-    ble_thread.start()
-    udp_thread.start()
+    # ===== 两个中转端，同一事件循环内并行 =====
+    relays = [
+        asyncio.create_task(SingleLinkRelay(ble_rx, udp_tx).Loop(), name="Relay.BLE->UDP"),
+        asyncio.create_task(SingleLinkRelay(udp_rx, ble_tx).Loop(), name="Relay.UDP->BLE"),
+    ]
 
     try:
-        # 主线程在这里永久阻塞，不退出
-        while True:
-            time.sleep(1)
-    except KeyboardInterrupt:
-        print("\n程序已停止")
-        ble_receiver.stop_ble()      # 线程安全地请求 BLE 会话退出
-        udp_bridge.UDP_close()      # 退出UDP服务
+        await asyncio.gather(*modules, *relays)
+    finally:
+        # ===== 统一关闭 =====
+        for t in modules + relays:
+            t.cancel()
+
+        ble_client.stop()
+        udp_rx.stop()
+        udp_tx.stop()
+
+        await asyncio.gather(*modules, *relays, return_exceptions=True)
+        print("Main|所有模块已停止")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n程序已停止")
     

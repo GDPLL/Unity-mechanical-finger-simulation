@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 30050132}
   - component: {fileID: 30050131}
   m_Layer: 5
-  m_Name: "\u84DD\u7259\u72B6\u6001"
+  m_Name: Txt_BleStatus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -271,7 +271,7 @@ PrefabInstance:
     - target: {fileID: 1137118037329188480, guid: a2cac8196dc3f1d4c9986f9705417321, type: 3}
       propertyPath: main
       value: 
-      objectReference: {fileID: 2029775157}
+      objectReference: {fileID: 0}
     - target: {fileID: 1137118037329188480, guid: a2cac8196dc3f1d4c9986f9705417321, type: 3}
       propertyPath: dataStore
       value: 
@@ -529,7 +529,7 @@ GameObject:
   - component: {fileID: 192466246}
   - component: {fileID: 192466245}
   m_Layer: 5
-  m_Name: "\u89D2\u5EA6"
+  m_Name: Txt_CurrentAngle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -909,7 +909,7 @@ GameObject:
   - component: {fileID: 576198151}
   - component: {fileID: 576198150}
   m_Layer: 5
-  m_Name: Button (5)
+  m_Name: Btn_Mode2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -978,19 +978,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 576198151}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775161}
-        m_TargetAssemblyTypeName: AppEvents, Assembly-CSharp
-        m_MethodName: OnModeButton
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &576198151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1047,7 +1035,7 @@ GameObject:
   - component: {fileID: 682948277}
   - component: {fileID: 682948276}
   m_Layer: 5
-  m_Name: Button (3)
+  m_Name: Btn_Mode0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1116,19 +1104,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 682948277}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775161}
-        m_TargetAssemblyTypeName: AppEvents, Assembly-CSharp
-        m_MethodName: OnModeButton
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &682948277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1246,7 +1222,7 @@ GameObject:
   - component: {fileID: 695933677}
   - component: {fileID: 695933678}
   m_Layer: 5
-  m_Name: "\u65E5\u5FD7\u5217\u8868"
+  m_Name: LogList
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1404,7 +1380,7 @@ GameObject:
   - component: {fileID: 728153237}
   - component: {fileID: 728153236}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Btn_TrainStart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1473,19 +1449,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 728153237}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775160}
-        m_TargetAssemblyTypeName: Main, Assembly-CSharp
-        m_MethodName: TrainGestureModel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &728153237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1776,7 +1740,7 @@ GameObject:
   - component: {fileID: 936678636}
   - component: {fileID: 936678635}
   m_Layer: 5
-  m_Name: Button (2)
+  m_Name: Btn_RecordStart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1845,19 +1809,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 936678636}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775159}
-        m_TargetAssemblyTypeName: Main_Date, Assembly-CSharp
-        m_MethodName: StartRecording
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &936678636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2023,7 +1975,7 @@ GameObject:
   - component: {fileID: 986696076}
   - component: {fileID: 986696075}
   m_Layer: 5
-  m_Name: "\u89D2\u5EA62"
+  m_Name: Txt_TargetAngle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2292,7 +2244,7 @@ GameObject:
   - component: {fileID: 1082724375}
   - component: {fileID: 1082724374}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: Btn_ModelUpload
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2361,19 +2313,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1082724375}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775157}
-        m_TargetAssemblyTypeName: Main_UDP, Assembly-CSharp
-        m_MethodName: EnableModelUpload
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1082724375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2556,7 +2496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1241594721}
   m_Layer: 5
-  m_Name: "\u6570\u636E"
+  m_Name: UI_TextRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2574,11 +2514,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 986696074}
-  - {fileID: 192466244}
-  - {fileID: 1837871303}
   - {fileID: 1742847581}
   - {fileID: 30050130}
+  - {fileID: 1837871303}
+  - {fileID: 192466244}
+  - {fileID: 986696074}
   - {fileID: 695933677}
   m_Father: {fileID: 1699828216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2736,7 +2676,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1274779303}
   m_Layer: 5
-  m_Name: "\u6807\u9898"
+  m_Name: Txt_Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2775,7 +2715,7 @@ GameObject:
   - component: {fileID: 1515978895}
   - component: {fileID: 1515978894}
   m_Layer: 5
-  m_Name: Button (4)
+  m_Name: Btn_Mode1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2844,19 +2784,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1515978895}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2029775161}
-        m_TargetAssemblyTypeName: AppEvents, Assembly-CSharp
-        m_MethodName: OnModeButton
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1515978895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3230,14 +3158,14 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1274779303}
-  - {fileID: 1241594721}
-  - {fileID: 936678634}
-  - {fileID: 728153235}
-  - {fileID: 1082724373}
   - {fileID: 682948275}
   - {fileID: 1515978893}
   - {fileID: 576198149}
+  - {fileID: 936678634}
+  - {fileID: 728153235}
+  - {fileID: 1082724373}
+  - {fileID: 1274779303}
+  - {fileID: 1241594721}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3257,7 +3185,7 @@ GameObject:
   - component: {fileID: 1742847583}
   - component: {fileID: 1742847582}
   m_Layer: 5
-  m_Name: "\u8BAD\u7EC3\u72B6\u6001"
+  m_Name: Txt_BusinessStatus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3391,7 +3319,7 @@ GameObject:
   - component: {fileID: 1837871305}
   - component: {fileID: 1837871304}
   m_Layer: 5
-  m_Name: "\u72B6\u6001"
+  m_Name: Txt_Mode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3565,7 +3493,7 @@ PrefabInstance:
     - target: {fileID: 1137118037329188480, guid: a2cac8196dc3f1d4c9986f9705417321, type: 3}
       propertyPath: main
       value: 
-      objectReference: {fileID: 2029775157}
+      objectReference: {fileID: 0}
     - target: {fileID: 1137118037329188480, guid: a2cac8196dc3f1d4c9986f9705417321, type: 3}
       propertyPath: dataStore
       value: 
@@ -3640,11 +3568,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2029775158}
-  - component: {fileID: 2029775157}
   - component: {fileID: 2029775160}
   - component: {fileID: 2029775159}
-  - component: {fileID: 2029775162}
   - component: {fileID: 2029775161}
+  - component: {fileID: 2029775167}
+  - component: {fileID: 2029775166}
+  - component: {fileID: 2029775165}
+  - component: {fileID: 2029775164}
+  - component: {fileID: 2029775163}
+  - component: {fileID: 2029775162}
   m_Layer: 0
   m_Name: Main
   m_TagString: Untagged
@@ -3652,22 +3584,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2029775157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2029775156}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7581c07ecca36a14cbd4d93eb3e17d65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dataStore: {fileID: 2029775159}
-  sendTargetIP: 127.0.0.1
-  SENDPORT: 8890
-  sendChunkSize: 1024
 --- !u!4 &2029775158
 Transform:
   m_ObjectHideFlags: 0
@@ -3695,7 +3611,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1a0643bea0eb744eb3a4160d7051dc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recordFolder: Assets/ninapro_DB2/data
+  targetRows: 1000
   onRecordingComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -3711,11 +3627,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af30ffa17ba43134f89c88976497de1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pythonScriptPath: Assets/PY_UDP/Main.py
-  trainScriptPath: Assets/ninapro_DB2/run_pipeline.py
-  trainOutputDir: Assets/ninapro_DB2/ModelExport
-  trainDataDir: Assets/ninapro_DB2/data
-  udpBridge: {fileID: 2029775157}
+  pyManage: {fileID: 2029775167}
+  communication: {fileID: 2029775166}
+  dataStore: {fileID: 2029775159}
 --- !u!114 &2029775161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3739,30 +3653,86 @@ MonoBehaviour:
   m_GameObject: {fileID: 2029775156}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5c42fe84bdc8324788542f35a334e68, type: 3}
+  m_Script: {fileID: 11500000, guid: e86cbf892420f104586fe737151617bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  txtStatus: {fileID: 1742847582}
-  txtBluetooth: {fileID: 30050131}
-  txtMode: {fileID: 1837871304}
-  txtCurrent: {fileID: 192466245}
-  txtTarget: {fileID: 986696075}
+  buttonRoot: {fileID: 1699828216}
+  logic: {fileID: 2029775163}
+  Buttons: []
+--- !u!114 &2029775163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029775156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7f420b59d35abf41a59d4fae7d0bc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2029775164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029775156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1e028d7cb7f3da448ad6ee6e5c337c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDate: {fileID: 2029775165}
+  textRoot: {fileID: 1241594721}
+  TextPro: []
   logPrefab: {fileID: 3108108609208795961, guid: 3072fc68d117e9f4ea24237938a42e3c, type: 3}
   logContainer: {fileID: 695933677}
   maxEntries: 200
   showTimestamp: 1
-  textIdle: Idle
-  textRecording: Recording in progress
-  textRecordDone: Record completed
-  textTraining: Training in progress
-  textTrainDone: Train completed
-  textTrainFailed: Train failed
-  textTransferring: Transferring in progress
-  textTransferDone: Transferring completed
-  textBleSearching: Searching for Bluetooth...
-  textBleConnected: Bluetooth connected
-  textBleFailed: Bluetooth connection failed
-  textBleDisconnected: Bluetooth disconnected
+--- !u!114 &2029775165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029775156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec7b9d8eaf0b9874eb4d9d01fbc8801d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dataStore: {fileID: 2029775159}
+  refreshInterval: 0.05
+--- !u!114 &2029775166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029775156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e5ab4a21f0da64b96d7fe638f70de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  receivePort: 8888
+  defaultSendPort: 8890
+  targetIp: 127.0.0.1
+  defaultChunkSize: 1024
+  dataStore: {fileID: 2029775159}
+--- !u!114 &2029775167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029775156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ccaadce06f9ac941a7c357ac0004589, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2097591057
 GameObject:
   m_ObjectHideFlags: 0
