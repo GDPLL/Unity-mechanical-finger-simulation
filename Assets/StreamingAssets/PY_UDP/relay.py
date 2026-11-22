@@ -19,15 +19,6 @@ class SingleLinkRelay:
         self.Start_Mode = src              # 链路起点
         self.End_Mode = dst              # 链路终点
         self.buf = bytearray()      # 中转缓存
-        self._tasks = []
-
-    # 启动协程入口：分别拉起接收端与发送端的启动方法
-    async def Start_server(self):
-        self._tasks = [
-            asyncio.create_task(self.Start_Mode.Start_server_Receive()),
-            asyncio.create_task(self.End_Mode.Start_server_Send()),
-        ]
-        await self.Loop()
 
     # 循环协程
     async def Loop(self):
@@ -73,14 +64,3 @@ class SingleLinkRelay:
 
             # 目标缓存清空
             self.End_Mode.clear()
-
-    # 统一关闭
-    async def Stop_server(self):
-        for t in self._tasks:
-            t.cancel()
-        for t in self._tasks:
-            try:
-                await t
-            except asyncio.CancelledError:
-                pass
-        self._tasks.clear()

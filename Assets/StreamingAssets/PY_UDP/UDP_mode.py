@@ -22,16 +22,11 @@ TARGET_PORT = 8888              # Unity 数据端口
 LISTEN_IP = "127.0.0.1"
 LISTEN_PORT = 8890              # Unity 回传端口
 MAX_DATAGRAM = 65536            # 单次 recvfrom 缓冲
-MAX_TRANSFER_SIZE = 65536       # 本地设置的最大传输数
-POLL_INTERVAL = 0.2
 
 
 class UDP_mode:
-    def __init__(self, max_transfer_size=MAX_TRANSFER_SIZE):
-        self.buf = bytearray()              # 本地接收 Buf
-        self.max_transfer_size = max_transfer_size
+    def __init__(self):
         self._ready = asyncio.Event()       # 就绪状态
-        self._new_data = asyncio.Event()    # 有新数据
         self._sock = None
         self._loop = None
         self._running = False

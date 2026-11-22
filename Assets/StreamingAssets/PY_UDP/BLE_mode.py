@@ -15,7 +15,6 @@ from protocol import UNITY_FRAME_START, UNITY_FRAME_END, MCU_FRAME_START, MCU_FR
 #   await is_frame_end(buf)       帧检测：-1 错位 / 0 等待 / >0 到结束符号的字节数
 #   await send_judge(buf)         处理办法：Unity 帧符号 -> 单片机帧符号
 #   await send_channel(buf)       发送渠道：write_gatt_char 分包发送
-#   stop()                        请求停止连接
 
 CHARACTERISTIC_UUID = "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 POLL_INTERVAL = 0.2
@@ -116,7 +115,3 @@ class BLE_mode:
     def clear(self):
         self.buf.clear()
         self._new_data.clear()
-
-    # ===== 停止 =====
-    def stop(self):
-        self.ble.stop()

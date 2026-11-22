@@ -59,7 +59,6 @@ public class Main : MonoBehaviour
         events.ModeRequested += OnModeRequested;
         events.TransferRequested += OnTransferRequested;
         events.RecordStartRequested += OnRecordStartRequested;
-        events.RecordStopRequested += OnRecordStopRequested;
 
         if (pyManage != null) pyManage.Subscribe();
         _subscribed = true;
@@ -76,7 +75,6 @@ public class Main : MonoBehaviour
             events.ModeRequested -= OnModeRequested;
             events.TransferRequested -= OnTransferRequested;
             events.RecordStartRequested -= OnRecordStartRequested;
-            events.RecordStopRequested -= OnRecordStopRequested;
         }
 
         _subscribed = false;
@@ -107,14 +105,6 @@ public class Main : MonoBehaviour
         Main_Date store = GetDataStore();
         if (store == null) return;
         store.StartRecording();
-    }
-
-    // 停止录制请求
-    private void OnRecordStopRequested()
-    {
-        Main_Date store = GetDataStore();
-        if (store == null) return;
-        store.StopRecording();
     }
 
     // 训练按钮入口

@@ -66,6 +66,7 @@ public class UI_Text_Show : MonoBehaviour
             {
                 uiDate.Updated += OnUIUpdated;
                 _dateSubscribed = true;
+                uiDate.Refresh();
             }
         }
 

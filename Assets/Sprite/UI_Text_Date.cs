@@ -1,9 +1,8 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// UI 数据层，维护 UI 数据字典并定时刷新
+// UI 数据层，订阅业务事件维护 UI 数据字典
 public class UI_Text_Date : MonoBehaviour
 {
     // UI 编号，从上到下
@@ -14,11 +13,8 @@ public class UI_Text_Date : MonoBehaviour
     public const int SLOT_TARGET = 4;       // 目标角度
     public const int SLOT_LOG = 5;          // 日志列表
 
-    [SerializeField] Main_Date dataStore;   // 遥测数据来源
-    [SerializeField] float refreshInterval = 0.05f;
-
     private readonly Dictionary<int, string> _uiDate = new Dictionary<int, string>();
-    private Coroutine _driver;
+    private bool _subscribed;               // 事件订阅状态
 
     // 数据更新事件
     public event Action<Dictionary<int, string>> Updated;
@@ -27,55 +23,122 @@ public class UI_Text_Date : MonoBehaviour
 
     private void OnEnable()
     {
-        if (dataStore == null)
-            dataStore = FindObjectOfType<Main_Date>();
+        InitDate();
+        TrySubscribe();
+    }
 
-        if (dataStore == null)
-            Debug.LogError("UI_Text_Date|OnEnable|Main_Date 未找到");
-
-        Refresh();
-        _driver = StartCoroutine(Drive());
+    private void Start()
+    {
+        TrySubscribe();
     }
 
     private void OnDisable()
     {
-        if (_driver == null) return;
-        StopCoroutine(_driver);
-        _driver = null;
-    }
+        if (!_subscribed) return;
 
-    // 驱动方法，每 0.05s 刷新一次
-    private IEnumerator Drive()
-    {
-        WaitForSecondsRealtime wait = new WaitForSecondsRealtime(refreshInterval);
-        while (true)
+        AppEvents events = AppEvents.Instance;
+        if (events != null)
         {
-            yield return wait;
-            Refresh();
+            events.TelemetryChanged -= OnTelemetryChanged;
+            events.RecordStatusChanged -= OnRecordStatusChanged;
+            events.TrainingStatusChanged -= OnTrainingStatusChanged;
+            events.TransferStatusChanged -= OnTransferStatusChanged;
+            events.BleStatusChanged -= OnBleStatusChanged;
         }
+
+        _subscribed = false;
     }
 
-    // 统一刷新方法
-    public void Refresh()
+    // 订阅业务事件
+    private void TrySubscribe()
     {
-        int mode = 0;
-        int current = 0;
-        int target = 0;
-        float rest1 = 0f;
-        float rest2 = 0f;
-        bool hasData = false;
+        if (_subscribed) return;
 
-        if (dataStore != null)
-            dataStore.ReadData(out mode, out current, out target, out rest1, out rest2, out hasData);
+        AppEvents events = AppEvents.Instance;
+        if (events == null)
+        {
+            Debug.LogError("UI_Text_Date|TrySubscribe|AppEvents 未找到");
+            return;
+        }
 
-        // 先硬编码，保持编号与数据一一对应
+        events.TelemetryChanged += OnTelemetryChanged;
+        events.RecordStatusChanged += OnRecordStatusChanged;
+        events.TrainingStatusChanged += OnTrainingStatusChanged;
+        events.TransferStatusChanged += OnTransferStatusChanged;
+        events.BleStatusChanged += OnBleStatusChanged;
+
+        _subscribed = true;
+        Refresh();
+    }
+
+    // 初始化字典
+    private void InitDate()
+    {
         _uiDate[SLOT_BUSINESS] = "Idle";
         _uiDate[SLOT_BLUETOOTH] = "Unknown";
-        _uiDate[SLOT_MODE] = mode.ToString();
-        _uiDate[SLOT_CURRENT] = current + "°";
-        _uiDate[SLOT_TARGET] = target + "°";
+        _uiDate[SLOT_MODE] = "0";
+        _uiDate[SLOT_CURRENT] = "0°";
+        _uiDate[SLOT_TARGET] = "0°";
         _uiDate[SLOT_LOG] = string.Empty;
+    }
 
+    // 遥测更新
+    private void OnTelemetryChanged(TelemetryData data)
+    {
+        _uiDate[SLOT_MODE] = data.Mode.ToString();
+        _uiDate[SLOT_CURRENT] = data.CurrentAngle + "°";
+        _uiDate[SLOT_TARGET] = data.TargetAngle + "°";
+        Refresh();
+    }
+
+    // 记录状态
+    private void OnRecordStatusChanged(RecordStatus status)
+    {
+        switch (status)
+        {
+            case RecordStatus.Recording: _uiDate[SLOT_BUSINESS] = "Recording"; break;
+            case RecordStatus.Completed: _uiDate[SLOT_BUSINESS] = "Record completed"; break;
+        }
+
+        Refresh();
+    }
+
+    // 训练状态
+    private void OnTrainingStatusChanged(TrainingStatus status)
+    {
+        switch (status)
+        {
+            case TrainingStatus.Running: _uiDate[SLOT_BUSINESS] = "Training"; break;
+            case TrainingStatus.Completed: _uiDate[SLOT_BUSINESS] = "Train completed"; break;
+            case TrainingStatus.Failed: _uiDate[SLOT_BUSINESS] = "Train failed"; break;
+        }
+
+        Refresh();
+    }
+
+    // 传输状态
+    private void OnTransferStatusChanged(TransferStatus status)
+    {
+        switch (status)
+        {
+            case TransferStatus.Running: _uiDate[SLOT_BUSINESS] = "Transferring"; break;
+            case TransferStatus.Completed: _uiDate[SLOT_BUSINESS] = "Transfer completed"; break;
+        }
+
+        Refresh();
+    }
+
+    // 蓝牙状态
+    private void OnBleStatusChanged(BleStatus status)
+    {
+        _uiDate[SLOT_BLUETOOTH] = status.ToString();
+        Refresh();
+    }
+
+    // 统一刷新通知
+    public void Refresh()
+    {
+        if (_uiDate.Count == 0) InitDate();
         Updated?.Invoke(_uiDate);
     }
 }
